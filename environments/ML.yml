@@ -32,3 +32,5 @@ variables:
     value: app-nodes
   - name: server_name
     value: my-production-server
+  - secret: true
+    name: secrets_mgr_saas_token
