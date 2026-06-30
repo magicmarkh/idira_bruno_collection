@@ -1,0 +1,7 @@
+info:
+  name: Secrets Manager SaaS
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

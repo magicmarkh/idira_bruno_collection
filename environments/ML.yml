@@ -1,0 +1,10 @@
+name: ML
+variables:
+  - name: tenant_id
+    value: abv4527
+  - secret: true
+    name: client_id
+  - secret: true
+    name: client_secret
+  - name: subdomain
+    value: murphyslab

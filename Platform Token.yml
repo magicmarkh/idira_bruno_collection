@@ -1,0 +1,36 @@
+info:
+  name: Platform Token
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: https://{{tenant_id}}.id.cyberark.cloud/oauth2/platformtoken
+  headers:
+    - name: Content-Type
+      value: application/x-www-form-urlencoded
+  body:
+    type: form-urlencoded
+    data:
+      - name: grant_type
+        value: client_credentials
+      - name: client_id
+        value: "{{client_id}}"
+      - name: client_secret
+        value: "{{client_secret}}"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const data = res.getBody();
+
+        // Set the access token to your active environment variables
+        bru.setVar("access_token", data.access_token);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
