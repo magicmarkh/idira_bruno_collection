@@ -1,0 +1,30 @@
+info:
+  name: "Create tenant suffix"
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/Core/StoreAlias"
+  headers:
+    - name: "x-idap-native-client"
+      value: "True"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "alias"
+      value: ""
+      type: query
+    - name: "domain"
+      value: ""
+      type: query
+    - name: "oldName"
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

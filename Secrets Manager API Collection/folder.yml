@@ -1,0 +1,7 @@
+info:
+  name: Secrets Manager API Collection
+  type: folder
+  seq: 9
+
+request:
+  auth: inherit

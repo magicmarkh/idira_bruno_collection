@@ -1,0 +1,18 @@
+info:
+  name: "List targets you're eligible to access"
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "https://{{subdomain}}.sca.cyberark.cloud/api/access/{csp}/eligibility"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,18 @@
+info:
+  name: "Gets the IP Ranges local to the customer network"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/Core/GetPremDetectRanges"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

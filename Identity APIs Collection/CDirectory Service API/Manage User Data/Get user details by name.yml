@@ -1,0 +1,26 @@
+info:
+  name: "Get user details by name"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/CDirectoryService/GetUserByName"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "username": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

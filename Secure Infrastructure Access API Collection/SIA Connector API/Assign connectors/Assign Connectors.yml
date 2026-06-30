@@ -1,0 +1,30 @@
+info:
+  name: "Assign Connectors"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{subdomain}}.dpa.cyberark.cloud/api/connectors/connector-pools/{connector_pool_id}"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "connectors": [
+          {
+            "connectorId": "CMSConnector_99de746f-dd88-43fc-ba08-8725e15abd66_18bec0b6-761f-4e2b-a720-4e4d977ee5e1"
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

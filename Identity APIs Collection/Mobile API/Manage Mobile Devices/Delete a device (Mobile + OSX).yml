@@ -1,0 +1,22 @@
+info:
+  name: "Delete a device (Mobile + OSX)"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/mobile/deletedevice"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "deviceID"
+      value: "mobile-device-12345"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,7 @@
+info:
+  name: "Web app creation"
+  type: folder
+  seq: 6
+
+request:
+  auth: inherit

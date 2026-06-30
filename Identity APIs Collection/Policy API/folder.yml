@@ -1,0 +1,7 @@
+info:
+  name: "Policy API"
+  type: folder
+  seq: 9
+
+request:
+  auth: inherit

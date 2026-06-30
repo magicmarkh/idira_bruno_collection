@@ -1,0 +1,49 @@
+info:
+  name: "Add delegates to workspaces"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{subdomain}}.cem.cyberark.cloud/delegations/workspace/{cloud_platform}"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "workspaces": [
+          {
+            "organization": "string",
+            "workspace_type": "account",
+            "workspace_id": "string",
+            "workspace_name": "string"
+          }
+        ],
+        "entities": [
+          {
+            "entity_type": "User",
+            "entity_id": "string",
+            "entity_name": "string",
+            "directory_id": "string",
+            "directory_name": "string",
+            "entity_email": "string",
+            "service_type": "string",
+            "user_principal": "string",
+            "entity_internal_id": "string",
+            "tags": [
+              "workspace_admin"
+            ]
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

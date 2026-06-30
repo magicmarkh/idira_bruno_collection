@@ -1,0 +1,22 @@
+info:
+  name: "Checks if Application is still available in the catalog"
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/SaasManage/IsApplicationAvailableInCatalog"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "appKey"
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

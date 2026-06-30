@@ -1,0 +1,34 @@
+info:
+  name: "Submit OATH OTP code"
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/Security/SubmitOathOtpCode"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "otpCode"
+      value: ""
+      type: query
+    - name: "userUuid"
+      value: ""
+      type: query
+  body:
+    type: json
+    json: |-
+      {
+        "otpCode": "string",
+        "userUuid": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

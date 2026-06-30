@@ -1,0 +1,35 @@
+info:
+  name: "Generate HTTPS Relay Setup Script"
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "https://{{subdomain}}.dpa.cyberark.cloud/api/https-relay/setup-script"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "https_relay_os": {},
+        "expiration_minutes": 15,
+        "protocol_port_map": {
+          "SSH": 2222,
+          "POSTGRES": 5432,
+          "MYSQL": 3306
+        },
+        "proxy_host": "",
+        "proxy_port": 443,
+        "windows_installation_path": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

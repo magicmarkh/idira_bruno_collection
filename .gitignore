@@ -1,1 +1,10 @@
+# Bruno user-specific configurations (contains local env data, theme choices, etc.)
 bruno.json.user
+
+# Local environment overrides (where Bruno stores secrets)
+.env
+*.local
+
+# OS-specific files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,26 @@
+info:
+  name: "Generate a public access token"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{subdomain}}.sca.cyberark.cloud/api/oauth2/token/{app_id}"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "grant_type": "client_credentials"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

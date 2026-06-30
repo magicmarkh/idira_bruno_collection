@@ -1,0 +1,26 @@
+info:
+  name: "Delete a tag"
+  type: http
+  seq: 12
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/uprest/deletetag"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "tagname": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

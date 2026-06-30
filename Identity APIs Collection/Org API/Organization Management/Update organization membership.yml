@@ -1,0 +1,38 @@
+info:
+  name: "Update organization membership"
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/Org/ChangeMemberShip"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "Add": [
+          {
+            "ID": "c2c7bcc6-9560-44e0-8dff-5be221cd37ee",
+            "Type": "User"
+          }
+        ],
+        "OrgId": "f584df36-82e1-4c7a-bc8f-b5217bf2557e",
+        "Remove": [
+          {
+            "ID": "c2c7bcc6-9560-44e0-8dff-5be221cd37ee",
+            "Type": "User"
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

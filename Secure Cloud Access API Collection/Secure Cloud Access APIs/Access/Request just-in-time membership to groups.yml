@@ -1,0 +1,18 @@
+info:
+  name: "Request just-in-time membership to groups"
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "https://{{subdomain}}.sca.cyberark.cloud/api/access/elevate/groups"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

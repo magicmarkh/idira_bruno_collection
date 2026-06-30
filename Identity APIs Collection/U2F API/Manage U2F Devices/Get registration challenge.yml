@@ -1,0 +1,31 @@
+info:
+  name: "Get registration challenge"
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/U2f/GetRegistrationChallenge"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "userDefinedName"
+      value: ""
+      type: query
+    - name: "authenticatortype"
+      value: ""
+      type: query
+  body:
+    type: json
+    json: |-
+      {}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

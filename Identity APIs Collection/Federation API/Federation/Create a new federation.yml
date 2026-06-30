@@ -1,0 +1,73 @@
+info:
+  name: "Create a new federation"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/Federation/CreateFederation"
+  headers:
+    - name: "Content-Type"
+      value: "multipart/form-data"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "FederationName": "string",
+        "Active": false,
+        "FederationType": "string",
+        "Usage": "string",
+        "SAMLSignAlgorithm": "string",
+        "Thumbprint": "string",
+        "Domains": "string",
+        "Name": "string",
+        "Mappings": "string",
+        "OIDCScopes": [
+          "string"
+        ],
+        "OIDCGrantType": "string",
+        "PKCEEnabled": false,
+        "OIDCClientId": "string",
+        "OIDCClientSecret": "string",
+        "OIDCMetaDataUrl": "string",
+        "LogoutCallBackURI": "string",
+        "IsMetaData": false,
+        "MetaDataIsUrl": false,
+        "IDPMetadataUrl": "string",
+        "IDPSignInUrl": "string",
+        "IDPLogoutUrl": "string",
+        "IDPSigningCert_name": "string",
+        "IDPSigningCertPassword": "string",
+        "IDPSigningCertificateThumbprint": "string",
+        "SPMetadataUrl": "string",
+        "SPAutnenticationResponseUrl": "string",
+        "SPSigningCertificate_name": "string",
+        "EnableUrlRedirecting": false,
+        "UrlPattern": "string",
+        "MapUsers": "string",
+        "MapUserAttribute": "string",
+        "MapUserDirectoryService": "string",
+        "MapUserBy": "string",
+        "MapUserSyncWithCloudUser": false,
+        "MapUserSyncWithFedUser": false,
+        "MapUserUsesGroups": false,
+        "MapUserAllowFederations": false,
+        "MapUserCreateIfNotFound": false,
+        "OAuthClientId": "string",
+        "OAuthClientSecret": "string",
+        "OAuthAccessTokenUrl": "string",
+        "AttributeMappings": "string",
+        "DeviceTypes": "string",
+        "IDPMetadataFileContents": "string",
+        "IDPSigningCert": "string",
+        "SPSigningCertificate": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

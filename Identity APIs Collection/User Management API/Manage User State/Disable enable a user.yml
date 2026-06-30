@@ -1,0 +1,25 @@
+info:
+  name: "Disable enable a user"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/UserMgmt/SetCloudLock"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "user"
+      value: ""
+      type: query
+    - name: "lockUser"
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

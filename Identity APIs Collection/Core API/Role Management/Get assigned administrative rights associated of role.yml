@@ -1,0 +1,22 @@
+info:
+  name: "Get assigned administrative rights associated of role"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/Core/GetAssignedAdministrativeRights"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "role"
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

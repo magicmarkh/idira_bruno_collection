@@ -1,0 +1,7 @@
+info:
+  name: "Cloud Discovery Service API"
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

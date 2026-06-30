@@ -1,0 +1,7 @@
+info:
+  name: "Tenant CNames API"
+  type: folder
+  seq: 8
+
+request:
+  auth: inherit

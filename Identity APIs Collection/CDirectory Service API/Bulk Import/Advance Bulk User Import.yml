@@ -1,0 +1,33 @@
+info:
+  name: "Advance Bulk User Import"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/CDirectoryService/SubmitUploadedFile"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "importType"
+      value: ""
+      type: query
+  body:
+    type: json
+    json: |-
+      {
+        "ReturnID": "ABC0123bulkImportUsersTemplatecsv132886499808062649.csv",
+        "AdminEmail": "admin@example.com",
+        "SendSmsInvite": false,
+        "SendEmailInvite": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

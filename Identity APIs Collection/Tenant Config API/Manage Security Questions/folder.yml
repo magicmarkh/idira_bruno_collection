@@ -1,0 +1,7 @@
+info:
+  name: "Manage Security Questions"
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit

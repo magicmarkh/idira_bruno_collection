@@ -1,0 +1,49 @@
+info:
+  name: "Start Bulk User Import"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/CDirectoryService/GetUsersFromCsvFile"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "importType"
+      value: ""
+      type: query
+  body:
+    type: json
+    json: |-
+      {
+        "File_Name": {
+          "InEverybodyRole": false,
+          "SendSmsInvite": false,
+          "InSysAdminRole": false,
+          "Description": "string",
+          "Name": "string",
+          "MobileNumber": "string",
+          "Password": "string",
+          "CmaRedirectedUserUuid": "string",
+          "ServiceUser": false,
+          "OfficeNumber": "string",
+          "ReportsTo": "string",
+          "SendEmailInvite": false,
+          "HomeNumber": "string",
+          "DisplayName": "string",
+          "ForcePasswordChangeNext": false,
+          "PasswordNeverExpire": false,
+          "Mail": "string"
+        },
+        "FileName": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

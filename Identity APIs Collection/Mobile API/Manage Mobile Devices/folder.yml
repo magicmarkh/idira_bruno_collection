@@ -1,0 +1,7 @@
+info:
+  name: "Manage Mobile Devices"
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

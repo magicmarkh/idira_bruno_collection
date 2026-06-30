@@ -1,0 +1,7 @@
+info:
+  name: "Risk Management API Collection"
+  type: folder
+  seq: 7
+
+request:
+  auth: inherit

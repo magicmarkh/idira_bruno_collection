@@ -1,0 +1,7 @@
+info:
+  name: "Core API"
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit

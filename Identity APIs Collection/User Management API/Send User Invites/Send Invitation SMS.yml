@@ -1,0 +1,22 @@
+info:
+  name: "Send Invitation SMS"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/UserMgmt/SendSmsInvite"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "ID"
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

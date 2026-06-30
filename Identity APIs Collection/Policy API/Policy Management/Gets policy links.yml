@@ -1,0 +1,20 @@
+info:
+  name: "Gets policy links"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/Policy/GetNicePlinks"
+  headers:
+    - name: "x-idap-native-client"
+      value: "True"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

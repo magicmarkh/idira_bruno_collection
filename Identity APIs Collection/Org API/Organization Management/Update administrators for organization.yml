@@ -1,0 +1,39 @@
+info:
+  name: "Update administrators for organization"
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/Org/UpdateAdministrators"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "Grant": [
+          {
+            "DirectoryServiceUuid": "09B9A9B0-6CE8-465F-AB03-65766D33B05E",
+            "Id": "c2c7bcc6-9560-44e0-8dff-5be221cd37ee",
+            "SystemName": "mark@aak7163",
+            "Type": "User"
+          }
+        ],
+        "OrgId": "f584df36-82e1-4c7a-bc8f-b5217bf2557e",
+        "Revoke": [
+          {
+            "Id": "c2c7bcc6-9560-44e0-8dff-5be221cd37ee"
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

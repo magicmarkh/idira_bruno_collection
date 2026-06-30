@@ -1,0 +1,27 @@
+info:
+  name: "Test dynamic role script"
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/Roles/TestDynamicRoleScript"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "User": "string",
+        "Script": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

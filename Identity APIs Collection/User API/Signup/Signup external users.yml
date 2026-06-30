@@ -1,0 +1,36 @@
+info:
+  name: "Signup external users"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/User/Signup"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "Password": "string",
+        "HomeNumber": "string",
+        "PrimaryIdentifier": "string",
+        "DisplayName": "string",
+        "OfficeNumber": "string",
+        "MobileNumber": "string",
+        "VerifyEmail": false,
+        "Mail": "string",
+        "ReCaptchaToken": "string",
+        "Description": "string",
+        "Name": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

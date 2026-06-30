@@ -1,0 +1,29 @@
+info:
+  name: "Create New User"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/users"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "firstName": "Bob",
+        "lastName": "Fellow",
+        "email": "bob.fellow@gmail.com",
+        "dateOfBirth": "1996-08-24"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

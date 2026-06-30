@@ -1,0 +1,30 @@
+info:
+  name: "update captured user application"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/uprest/uprest/updatecaptureduserapplication"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "appName": "string",
+        "appkey": "string",
+        "appDescription": "string",
+        "notes": "string",
+        "appUrl": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

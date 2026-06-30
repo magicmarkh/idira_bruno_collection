@@ -1,0 +1,41 @@
+info:
+  name: "Update a workspace delegation"
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "https://{{subdomain}}.cem.cyberark.cloud/delegations/workspace/update/{id}"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "entities": [
+          {
+            "entity_type": "User",
+            "entity_id": "string",
+            "entity_name": "string",
+            "directory_id": "string",
+            "directory_name": "string",
+            "entity_email": "string",
+            "service_type": "string",
+            "user_principal": "string",
+            "entity_internal_id": "string",
+            "tags": [
+              "workspace_admin"
+            ]
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

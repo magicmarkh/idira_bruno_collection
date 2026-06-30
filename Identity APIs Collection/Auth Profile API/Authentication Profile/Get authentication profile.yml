@@ -1,0 +1,28 @@
+info:
+  name: "Get authentication profile"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/AuthProfile/GetProfile"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "x-idap-native-client"
+      value: "True"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "uuid": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

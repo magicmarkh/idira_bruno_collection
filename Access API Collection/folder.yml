@@ -1,0 +1,7 @@
+info:
+  name: "Access API Collection"
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

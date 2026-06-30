@@ -1,0 +1,22 @@
+info:
+  name: "Returns a list of secured files attached to a Secured Item"
+  type: http
+  seq: 23
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/uprest/getsecurefiles"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "sItemkey"
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

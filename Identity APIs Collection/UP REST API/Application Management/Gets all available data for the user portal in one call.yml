@@ -1,0 +1,31 @@
+info:
+  name: "Gets all available data for the user portal in one call"
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/uprest/getupdata"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "force"
+      value: ""
+      type: query
+    - name: "username"
+      value: ""
+      type: query
+  body:
+    type: json
+    json: |-
+      {}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

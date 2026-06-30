@@ -1,0 +1,27 @@
+info:
+  name: "update user application for the current user"
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/uprest/updateuserapplication"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "appkey": "string",
+        "notes": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

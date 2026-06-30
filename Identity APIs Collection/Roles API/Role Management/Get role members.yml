@@ -1,0 +1,22 @@
+info:
+  name: "Get role members"
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/Roles/GetRoleMembers"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "name"
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,31 @@
+info:
+  name: "Update strong account"
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "https://{{subdomain}}.dpa.cyberark.cloud/api/database-strong-accounts/{strong_account_id}"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "storeType": "pam",
+        "name": "UpdatedPAMAccount",
+        "accountProperties": {
+          "safe": "UpdatedSafe",
+          "accountName": "admin@newdomain.com"
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

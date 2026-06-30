@@ -1,0 +1,18 @@
+info:
+  name: "Generate a deployment script for the SSH CA public key"
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "https://{{subdomain}}.dpa.cyberark.cloud/api/public-keys/scripts"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

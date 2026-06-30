@@ -1,0 +1,18 @@
+info:
+  name: "Discover updates to your onboarded workspace"
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "https://{{subdomain}}.sca.cyberark.cloud/api/policies/discovery"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

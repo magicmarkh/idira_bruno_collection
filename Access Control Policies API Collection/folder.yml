@@ -1,0 +1,7 @@
+info:
+  name: "Access Control Policies API Collection"
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit

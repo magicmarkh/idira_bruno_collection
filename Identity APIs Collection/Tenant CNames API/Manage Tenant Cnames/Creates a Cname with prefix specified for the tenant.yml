@@ -1,0 +1,24 @@
+info:
+  name: "Creates a Cname with prefix specified for the tenant"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/TenantCnames/Register"
+  headers:
+    - name: "x-idap-native-client"
+      value: "True"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "cnamePrefix"
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

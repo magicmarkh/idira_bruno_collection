@@ -1,0 +1,32 @@
+info:
+  name: "Update Group"
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "https://{{tenant_id}}.id.cyberark.cloud/scim/Groups/{id}"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "displayName": "string",
+        "members": [
+          {}
+        ],
+        "schemas": [
+          "string"
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

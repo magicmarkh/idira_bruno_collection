@@ -1,0 +1,20 @@
+info:
+  name: "Gets the tenant Cnames"
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/TenantCnames/UiGet"
+  headers:
+    - name: "x-idap-native-client"
+      value: "True"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,35 @@
+info:
+  name: "Query all directory services for users, groups, and or roles using a json query"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/UserMgmt/DirectoryServiceQuery"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "args"
+      value: ""
+      type: query
+  body:
+    type: json
+    json: |-
+      {
+        "roles": "string",
+        "group": "string",
+        "directoryServices": [
+          {}
+        ],
+        "user": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

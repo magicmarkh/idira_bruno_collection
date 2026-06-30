@@ -29,6 +29,10 @@ runtime:
         // Set the access token to your active environment variables
         bru.setVar("access_token", data.access_token);
 
+        // Track expiry (with 30s safety margin) so the token is only refreshed when stale
+        const ttlMs = ((data.expires_in || 900) - 30) * 1000;
+        bru.setVar("access_token_expiry", Date.now() + ttlMs);
+
 settings:
   encodeUrl: true
   timeout: 0

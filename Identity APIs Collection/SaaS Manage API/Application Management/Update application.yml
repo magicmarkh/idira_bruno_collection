@@ -1,0 +1,55 @@
+info:
+  name: "Update application"
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/SaasManage/UpdateApplicationDE"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "ShowRegistration": false,
+        "_RowKey": "string",
+        "Handler": "string",
+        "IconUri": "string",
+        "Script": "string",
+        "AppRoles": {
+          "Publish": [
+            {
+              "RoleType": "string",
+              "Role": "string",
+              "ID": "string",
+              "Application": "string",
+              "Automatic": false,
+              "Name": "string"
+            }
+          ],
+          "UnPublish": [
+            {
+              "RoleType": "string",
+              "Role": "string",
+              "ID": "string",
+              "Application": "string",
+              "Automatic": false,
+              "Name": "string"
+            }
+          ]
+        },
+        "SamlAttributes": "string",
+        "Description": "string",
+        "Name": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,67 @@
+info:
+  name: "Set tenant custom configuration"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/TenantConfig/SetCustomerConfig"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "OtpCodeLength": 0,
+        "TenantUrlDeprecationEnabled": false,
+        "Icon": "string",
+        "EnableUmc": false,
+        "SendPasswordChangeConfirmation": false,
+        "LoginBannerMessage": "string",
+        "StoreCorporateAppUserCredsInVault": false,
+        "LoginSampleText": "string",
+        "PortalImage": "string",
+        "LoginBannerMessageL10nEnabled": false,
+        "CompanySupportLink": "string",
+        "ThemeColor": "string",
+        "GlobalImage": "string",
+        "ZsoCertLifeTime": 0,
+        "MfaAttributeMapping": [
+          {}
+        ],
+        "LoginBackgroundImage": "string",
+        "StorePersonalAppUserCredsInVault": false,
+        "CompanyName": "string",
+        "IsOriginValidationEnabled": false,
+        "reCaptchaThreshold": 0,
+        "WelcomeMessage": "string",
+        "ZsoCertRenewalWindow": 0,
+        "EmailImage": "string",
+        "LoginImage": "string",
+        "IsOriginValidationOnGetEnabled": false,
+        "ForgotUsernameAllowed": false,
+        "NavigationColor": "string",
+        "IsPasswordPersistanceEnabled": false,
+        "FastSearchEnabledEntities": [
+          "string"
+        ],
+        "PrivacyPolicyLink": "string",
+        "AllowCors": [
+          "string"
+        ],
+        "BackgroundColor": "string",
+        "EnableQRCode": false,
+        "CustomerCompany": "string",
+        "DisplayLoginBanner": false,
+        "TermsOfUseLink": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

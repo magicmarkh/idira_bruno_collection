@@ -1,0 +1,22 @@
+info:
+  name: "Get U2f devices for user"
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/U2f/GetU2fDevicesForUser"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "type"
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

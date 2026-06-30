@@ -1,0 +1,7 @@
+info:
+  name: "Transformations"
+  type: folder
+  seq: 8
+
+request:
+  auth: inherit

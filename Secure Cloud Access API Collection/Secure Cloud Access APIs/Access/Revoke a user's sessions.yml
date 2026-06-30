@@ -1,0 +1,18 @@
+info:
+  name: "Revoke a user's sessions"
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "https://{{subdomain}}.sca.cyberark.cloud/api/access/users/{userId}/sessions/revoke"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

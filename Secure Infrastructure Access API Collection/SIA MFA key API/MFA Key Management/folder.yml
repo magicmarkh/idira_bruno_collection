@@ -1,0 +1,7 @@
+info:
+  name: "MFA Key Management"
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

@@ -1,0 +1,22 @@
+info:
+  name: "Check if user is locked out by policy"
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/UserMgmt/IsUserLockedOutByPolicy"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "user"
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

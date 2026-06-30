@@ -1,0 +1,30 @@
+info:
+  name: "Transfers ownership of items shared by a user"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/SaasManage/TransferOwnership"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "TargetUser": "dani@clouddev.test",
+        "TransferToManager": false,
+        "Users": [
+          "db2cc234-5a54-4e82-bc4c-55bb11a3fe6e"
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,35 @@
+info:
+  name: "Remove users or roles or groups from the role"
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/SaasManage/RemoveUsersAndGroupsFromRole"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "Roles": [
+          {}
+        ],
+        "Users": [
+          {}
+        ],
+        "Groups": [
+          {}
+        ],
+        "Name": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

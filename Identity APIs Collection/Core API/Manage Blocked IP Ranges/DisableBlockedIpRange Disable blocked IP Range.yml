@@ -1,0 +1,22 @@
+info:
+  name: "DisableBlockedIpRange Disable blocked IP Range"
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/Core/DisableBlockedIpRange"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "uuid"
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

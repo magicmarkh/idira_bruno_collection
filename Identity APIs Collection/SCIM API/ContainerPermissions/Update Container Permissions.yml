@@ -1,0 +1,46 @@
+info:
+  name: "Update Container Permissions"
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "https://{{tenant_id}}.id.cyberark.cloud/scim/ContainerPermissions/{id}"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "container": {
+          "value": "string",
+          "$ref": "string",
+          "name": "string",
+          "display": "string"
+        },
+        "user": {
+          "value": "string",
+          "$ref": "string",
+          "display": "string"
+        },
+        "rights": [
+          "string"
+        ],
+        "urn:ietf:params:scim:schemas:cyberark:1.0:SafeMember": {
+          "membershipExpirationDate": 0,
+          "searchIn": "string"
+        },
+        "schemas": [
+          "string"
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

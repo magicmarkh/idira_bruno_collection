@@ -1,0 +1,32 @@
+info:
+  name: "Enroll iOS Device"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/device/enrolliosdevice"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "Version": "14",
+        "Os": "iOS",
+        "SimpleName": "Personal mobile",
+        "Udid": "972c3fb0-e28d-40fb-86ba-b2dd558616ef",
+        "Imei": "1115255542444",
+        "Manufacturer": "Apple",
+        "Name": "Iphone 11 Pro"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

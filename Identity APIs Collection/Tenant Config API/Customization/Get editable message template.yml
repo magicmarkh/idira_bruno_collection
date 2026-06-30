@@ -1,0 +1,25 @@
+info:
+  name: "Get editable message template"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/TenantConfig/GetEditableMessageTemplate"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "templateName"
+      value: ""
+      type: query
+    - name: "templateType"
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

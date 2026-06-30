@@ -1,0 +1,25 @@
+info:
+  name: "Get Policies"
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "https://{{subdomain}}.secretshub.cyberark.cloud/api/policies"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "filter"
+      value: "{'default': {'value': 'filter.safeName EQ MySafeName'}}"
+      type: query
+    - name: "projection"
+      value: "{'default': {'value': 'REGULAR'}}"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

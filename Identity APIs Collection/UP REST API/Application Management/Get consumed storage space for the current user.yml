@@ -1,0 +1,18 @@
+info:
+  name: "Get consumed storage space for the current user"
+  type: http
+  seq: 25
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/uprest/uprestgetconsumedstorageforsecureditem"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

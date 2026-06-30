@@ -1,0 +1,87 @@
+info:
+  name: "Migrated user objects synchronise with the cloud directory service"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/CDirectoryService/UserSync"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "shouldUpdate": true,
+        "shouldCreate": true,
+        "sourceName": "AdProxy_CLOUDDEV.TEST",
+        "sourceType": "AdProxy",
+        "sourceId": "155d3e38-c916-49c5-58a8-29c16eb2ff60",
+        "sourceForest": "CLOUDDEV.TEST",
+        "matchAttributes": "Name, mail, sourceUserId",
+        "users": [
+          {
+            "emailInvite": true,
+            "sourceUsername": "dev_user3@clouddev.test",
+            "sourceUserId": "e0aed0f2-b1cb-48fc-950b-0a3a9ea60e6a",
+            "name": "dev_user3@clouddev.test",
+            "inEverybodyRole": true,
+            "employeeID\"": "007",
+            "displayName": "dev_user3@clouddev.test",
+            "nickName": "Nick name 1",
+            "startDate": "2024-10-02T12:34:00.000Z",
+            "endDate": "2095-10-02T12:34:00.000Z",
+            "forcePasswordChangeNext": false,
+            "authSource": "DirectoryAuthModule",
+            "workCountryCode\"": "US",
+            "readOnly": false,
+            "mobileNumber": "821-012-3434",
+            "officeNumber": "000-111-2222",
+            "lastName": "SL",
+            "originalSourceDs": "AdProxy_CLOUDDEV.TEST",
+            "description": "desp 1",
+            "version": "1",
+            "alias": "idaas1.dev",
+            "externalUuid": "e0aed0f2-b1cb-48fc-950b-0a3a9ea60e6a",
+            "enabled": true,
+            "uuid": "e0aed0f2-b1cb-48fc-950b-0a3a9ea60e6a",
+            "originalDirectoryServiceUuid": "00e81d5d-19e2-212d-4ac4-19b32024e729",
+            "directoryServiceUuid": "09B9A9B0-6CE8-465F-AB03-65766D33B05E",
+            "originalForest": "CLOUDDEV.TEST",
+            "originalDirectoryServiceName": "AdProxy",
+            "preferredTimeZone": "",
+            "mail": "testfirstt01@gmail.com",
+            "middleName": "M",
+            "state": "blocked",
+            "subjectToCloudLocks": true,
+            "authDirectorySourceType": "AdProxy",
+            "firstName": "S",
+            "zipCode": "95051",
+            "groups": [],
+            "stateAddress": "Santa Clara, CA,95051 111",
+            "title": "title a",
+            "division": "division - a",
+            "_cds_additional_attributes": [
+              {
+                "city_1": "San Jose"
+              }
+            ]
+          }
+        ],
+        "deletedUsers": [
+          {
+            "name": "alice.smith@clouddev.test",
+            "sourceUserId": "B7cab14d-c2b8-49b9-8b2f-9e24bf7372b1"
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

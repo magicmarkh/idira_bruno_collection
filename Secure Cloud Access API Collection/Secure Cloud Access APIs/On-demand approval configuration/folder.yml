@@ -1,0 +1,7 @@
+info:
+  name: "On-demand approval configuration"
+  type: folder
+  seq: 7
+
+request:
+  auth: inherit

@@ -1,0 +1,18 @@
+info:
+  name: "Upgrade HTTPS Relay"
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "https://{{subdomain}}.dpa.cyberark.cloud/api/https-relay/{https_relay_id}/upgrade"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

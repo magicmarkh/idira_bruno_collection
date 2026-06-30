@@ -1,0 +1,30 @@
+info:
+  name: "Set users picture"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/CDirectoryService/SetUserPicture"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "ID"
+      value: ""
+      type: query
+  body:
+    type: json
+    json: |-
+      {
+        "File": {}
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

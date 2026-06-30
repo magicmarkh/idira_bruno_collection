@@ -1,0 +1,28 @@
+info:
+  name: "Set Sync Policy State"
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "https://{{subdomain}}.secretshub.cyberark.cloud/api/policies/{policyId}/state"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "action": [
+          "disable"
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,29 @@
+info:
+  name: "Start workflow job"
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/JobFlow/StartJob"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "x-idap-native-client"
+      value: "True"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "args": {},
+        "script": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

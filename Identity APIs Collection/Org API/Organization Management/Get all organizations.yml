@@ -1,0 +1,18 @@
+info:
+  name: "Get all organizations"
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/Org/ListAll"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

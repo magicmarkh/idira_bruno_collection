@@ -1,0 +1,7 @@
+info:
+  name: "Cloud service entitlements"
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

@@ -1,0 +1,7 @@
+info:
+  name: "SIA settings API"
+  type: folder
+  seq: 4
+
+request:
+  auth: inherit

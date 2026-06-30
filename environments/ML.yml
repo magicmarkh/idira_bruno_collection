@@ -8,3 +8,27 @@ variables:
     name: client_secret
   - name: subdomain
     value: murphyslab
+  - name: group_identifier
+    value: data/myorg/consumers
+  - name: member_kind
+    value: workload
+  - name: member_role_id
+    value: data/myorg/myapp
+  - name: workload_identifier
+    value: data/myorg/myapp
+  - name: annotation_name
+    value: authn-jwt/my-jwt-authn/sub
+  - name: issuer_name
+    value: issuer-id-1
+  - name: authenticator_type
+    value: jwt
+  - name: authenticator_name
+    value: my-jwt-authn
+  - name: trust_domain_name
+    value: prod.example.com
+  - name: server_group_name
+    value: production-servers
+  - name: node_group_name
+    value: app-nodes
+  - name: server_name
+    value: my-production-server

@@ -1,0 +1,7 @@
+info:
+  name: "Get User Risk Level"
+  type: folder
+  seq: 11
+
+request:
+  auth: inherit

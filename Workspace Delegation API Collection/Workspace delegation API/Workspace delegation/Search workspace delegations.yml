@@ -1,0 +1,42 @@
+info:
+  name: "Search workspace delegations"
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "https://{{subdomain}}.cem.cyberark.cloud/delegations/workspace/search"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "filters": {
+          "cloud_platforms": [
+            "AWS"
+          ],
+          "workspace_names": [
+            "string"
+          ],
+          "workspace_types": [
+            "account"
+          ],
+          "owners": [
+            "string"
+          ]
+        },
+        "searchString": "string",
+        "offset": 0,
+        "limit": 50
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

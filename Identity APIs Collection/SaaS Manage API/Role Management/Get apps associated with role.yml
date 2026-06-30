@@ -1,0 +1,22 @@
+info:
+  name: "Get apps associated with role"
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/SaasManage/GetRoleApps"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "role"
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

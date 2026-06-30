@@ -1,0 +1,18 @@
+info:
+  name: "Initiate scan of onboarded workspace for roles and resources"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{subdomain}}.sca.cyberark.cloud/api/cloud/rescan"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

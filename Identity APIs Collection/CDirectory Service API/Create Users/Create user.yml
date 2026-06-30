@@ -1,0 +1,46 @@
+info:
+  name: "Create user"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/CDirectoryService/CreateUser"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "InEverybodyRole": false,
+        "SendSmsInvite": false,
+        "InSysAdminRole": false,
+        "Description": "string",
+        "Name": "string",
+        "MobileNumber": "string",
+        "useAlternateMfaAccount": false,
+        "OrgPath": "string",
+        "Password": "string",
+        "CmaRedirectedUserUuid": "string",
+        "ServiceUser": false,
+        "OfficeNumber": "string",
+        "ReportsTo": "string",
+        "SendEmailInvite": false,
+        "HomeNumber": "string",
+        "DisplayName": "string",
+        "PrimaryIdentifier": "string",
+        "VerifyEmail": false,
+        "ForcePasswordChangeNext": false,
+        "PasswordNeverExpire": false,
+        "Mail": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,109 @@
+info:
+  name: "Edit a policy"
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "https://{{subdomain}}.uap.cyberark.cloud/api/policies/{policyId}"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "metadata": {
+          "policyId": "00000000-0000-0000-0000-000000000000",
+          "name": "Access Policy for Cosmos DB",
+          "description": "string",
+          "status": {
+            "status": "Active",
+            "statusCode": "string",
+            "statusDescription": "string",
+            "link": "string"
+          },
+          "policyTags": [
+            "string"
+          ],
+          "timeFrame": {
+            "fromTime": "2023-07-05T12:34:56",
+            "toTime": "2023-07-06T12:34:56"
+          },
+          "timeZone": "string",
+          "createdBy": {
+            "user": "string",
+            "time": "2024-01-01T00:00:00Z"
+          },
+          "updatedBy": {
+            "user": "string",
+            "time": "2024-01-01T00:00:00Z"
+          },
+          "policyEntitlement": {
+            "targetCategory": "VM, DB, Cloud Console",
+            "locationType": "AWS, GCP, Azure, FQDN/IP",
+            "policyType": "Recurring"
+          }
+        },
+        "principals": [
+          {
+            "id": "string",
+            "name": "string",
+            "sourceDirectoryName": "string",
+            "sourceDirectoryId": "string",
+            "type": "USER"
+          }
+        ],
+        "delegationClassification": "Restricted",
+        "conditions": {
+          "idleTime": 10
+        },
+        "targets": {
+          "AWS": {
+            "regions": [
+              "string"
+            ],
+            "tags": [
+              {
+                "key": "string",
+                "value": [
+                  "string"
+                ]
+              }
+            ],
+            "vpcIds_copy": [
+              "string"
+            ],
+            "vpcIds": [
+              "string"
+            ],
+            "accountIds": [
+              "string"
+            ]
+          }
+        },
+        "behavior": {
+          "connectAs": {
+            "ssh": {
+              "username": "string"
+            },
+            "rdp": {
+              "localEphemeralUser": {
+                "assignGroups": [
+                  "string"
+                ],
+                "enableEphemeralUserReconnect": false
+              }
+            }
+          }
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

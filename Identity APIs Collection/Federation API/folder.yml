@@ -1,0 +1,7 @@
+info:
+  name: "Federation API"
+  type: folder
+  seq: 23
+
+request:
+  auth: inherit

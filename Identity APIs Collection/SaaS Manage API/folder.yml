@@ -1,0 +1,7 @@
+info:
+  name: "SaaS Manage API"
+  type: folder
+  seq: 13
+
+request:
+  auth: inherit

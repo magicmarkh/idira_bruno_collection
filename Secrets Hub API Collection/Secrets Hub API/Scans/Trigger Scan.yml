@@ -1,0 +1,32 @@
+info:
+  name: "Trigger Scan"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{subdomain}}.secretshub.cyberark.cloud/api/scan-definitions/{type}/{id}/scan"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Accept"
+      value: "{'default': {'value': 'application/x.secretshub.beta+json'}}"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "scope": {
+          "secretStoresIds": [
+            "store-5a05468b-fa58-4bcf-84e9-62ede8af55f4"
+          ]
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

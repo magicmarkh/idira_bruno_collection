@@ -1,0 +1,7 @@
+info:
+  name: "Secrets Hub API"
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

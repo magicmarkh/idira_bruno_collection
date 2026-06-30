@@ -1,0 +1,38 @@
+info:
+  name: "Create Role"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/Roles/StoreRole"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "Name": "string",
+        "Description": "string",
+        "Users": [
+          {}
+        ],
+        "Roles": [
+          {}
+        ],
+        "Groups": [
+          {}
+        ],
+        "RoleType": "string",
+        "OrgPath": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

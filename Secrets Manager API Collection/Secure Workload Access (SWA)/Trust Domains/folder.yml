@@ -1,0 +1,7 @@
+info:
+  name: Trust Domains
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

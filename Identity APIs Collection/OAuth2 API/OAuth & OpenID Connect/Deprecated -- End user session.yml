@@ -1,0 +1,18 @@
+info:
+  name: "Deprecated -- End user session"
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/OAuth2/EndSession/{app_id}"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

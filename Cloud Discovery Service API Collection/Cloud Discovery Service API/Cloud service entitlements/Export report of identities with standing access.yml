@@ -1,0 +1,45 @@
+info:
+  name: "Export report of identities with standing access"
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "https://{{subdomain}}.cds.cyberark.cloud/detections/cloud-service-entitlements/exports"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "filters": {
+          "cloudProviders": [
+            "AZURE"
+          ],
+          "workspaceIds": [
+            "829646221cDcGdRv1zRiPCcNZMEF7G"
+          ],
+          "workspaceTypes": [
+            "azure_management_group"
+          ],
+          "identityName": "identity-name",
+          "identityTypes": [
+            "USER"
+          ],
+          "connectedEntitlementName": "Administrator",
+          "tags": [
+            "PRIVILEGED"
+          ]
+        },
+        "freeTextSearch": "example-text-to-search"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

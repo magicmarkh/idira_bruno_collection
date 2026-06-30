@@ -1,0 +1,43 @@
+info:
+  name: Create Issuer
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "https://{{subdomain}}.secretsmgr.cyberark.cloud/api/issuers/conjur"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Token token="{{secrets_mgr_saas_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "id": "issuer-id-1",
+        "type": "AWS",
+        "max_ttl": 3000,
+        "data": {
+          "access_key_id": "AKIAIOSFODNN7EXAMPLE",
+          "secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+        }
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        // Auto-fetch the Secrets Manager token (which auto-fetches the platform token)
+        // when it is missing or stale, so this request can be run on its own.
+        const exp = bru.getVar("secrets_mgr_token_expiry");
+        if (!bru.getEnvVar("secrets_mgr_saas_token") || !exp || Date.now() > exp) {
+          await bru.runRequest("Secrets Manager API Collection/Secrets Manager Token");
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

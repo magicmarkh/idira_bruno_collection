@@ -1,0 +1,26 @@
+info:
+  name: "Get administrative rights"
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/Org/GetPermission"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "OrgId": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

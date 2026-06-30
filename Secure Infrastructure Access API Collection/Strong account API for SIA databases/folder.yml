@@ -1,0 +1,7 @@
+info:
+  name: "Strong account API for SIA databases"
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

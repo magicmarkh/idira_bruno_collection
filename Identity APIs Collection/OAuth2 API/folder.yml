@@ -1,0 +1,7 @@
+info:
+  name: "OAuth2 API"
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

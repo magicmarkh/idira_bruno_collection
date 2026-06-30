@@ -1,0 +1,31 @@
+info:
+  name: "Authorize"
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/OAuth2/Authorize/{app_id}"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "scope"
+      value: ""
+      type: query
+    - name: "redirect_uri"
+      value: ""
+      type: query
+    - name: "client_id"
+      value: "90ab28fc-f890-4b3d-9c44-722c9b6ecf2"
+      type: query
+    - name: "response_type"
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

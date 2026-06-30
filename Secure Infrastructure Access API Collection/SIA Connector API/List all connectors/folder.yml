@@ -1,0 +1,7 @@
+info:
+  name: "List all connectors"
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

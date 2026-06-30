@@ -1,0 +1,28 @@
+info:
+  name: "Set MCP server state"
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/api/targets/mcp-servers/{Id}/state"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Accept"
+      value: "string"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "state": "ENABLED"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

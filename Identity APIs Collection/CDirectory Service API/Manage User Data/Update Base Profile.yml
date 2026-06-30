@@ -1,0 +1,44 @@
+info:
+  name: "Update Base Profile"
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/CDirectoryService/ChangeUser"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "CmaRedirectedUserUuid": "string",
+        "HomeNumber": "string",
+        "useAlternateMfaAccount": false,
+        "OrgPath": "string",
+        "AccountExp": "2024-01-01T00:00:00Z",
+        "ReportsTo": "string",
+        "DisplayName": "string",
+        "PasswordNeverExpire": false,
+        "ID": "string",
+        "OfficeNumber": "string",
+        "ForcePasswordChangeNext": false,
+        "MobileNumber": "string",
+        "InEverybodyRole": false,
+        "ServiceUser": false,
+        "VerifyEmail": false,
+        "PreferredCulture": "string",
+        "Mail": "string",
+        "Description": "string",
+        "Name": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

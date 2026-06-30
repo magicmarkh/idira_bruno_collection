@@ -1,0 +1,31 @@
+info:
+  name: "Advance authentication"
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/Security/AdvanceAuthentication"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "Action": "Answer",
+        "Answer": "password1234",
+        "MechanismId": "DKetaPxIW0yn8e-jBi7fTUz0H8OdsCNCscUijVXUR6s1",
+        "SessionId": "3RrrrhXFcUS3UEvl-3wfgMYojGz44P76Or2Ym3zztyM1",
+        "TenantId": "abc-123",
+        "PersistentLogin": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,33 @@
+info:
+  name: "Token request"
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/OAuth2/Token/{app_id}"
+  headers:
+    - name: "Content-Type"
+      value: "application/x-www-form-urlencoded"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "grant_type": "string",
+        "redirect_uri": "string",
+        "client_id": "string",
+        "client_secret": "string",
+        "code": "string",
+        "code_verifier": "string",
+        "state": "string",
+        "nonce": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

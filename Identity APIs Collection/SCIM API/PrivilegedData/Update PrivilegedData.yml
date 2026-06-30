@@ -1,0 +1,44 @@
+info:
+  name: "Update PrivilegedData"
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "https://{{tenant_id}}.id.cyberark.cloud/scim/PrivilegedData/{id}"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "name": "string",
+        "description": "string",
+        "type": "string",
+        "urn:ietf:params:scim:schemas:cyberark:1.0:PrivilegedData": {
+          "safe": "string",
+          "remoteMachinesAccess": {
+            "remoteMachines": "string",
+            "accessRestrictedToRemoteMachines": "string"
+          },
+          "properties": [
+            {
+              "key": "string",
+              "value": "string"
+            }
+          ]
+        },
+        "schemas": [
+          "string"
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,7 @@
+info:
+  name: "Service info"
+  type: folder
+  seq: 5
+
+request:
+  auth: inherit

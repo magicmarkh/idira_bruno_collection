@@ -1,0 +1,18 @@
+info:
+  name: "Delete strong account"
+  type: http
+  seq: 1
+
+http:
+  method: DELETE
+  url: "https://{{subdomain}}.dpa.cyberark.cloud/api/database-strong-accounts/{strong_account_id}"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

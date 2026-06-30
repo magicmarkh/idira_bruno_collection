@@ -1,0 +1,47 @@
+info:
+  name: Register SWA Server
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "https://{{subdomain}}.secretsmgr.cyberark.cloud/api/swa/trust-domains/{{trust_domain_name}}/server-groups/{{server_group_name}}/components"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Accept
+      value: application/x.secretsmgr.v2+json
+    - name: Authorization
+      value: Token token="{{secrets_mgr_saas_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "name": "my-production-server",
+        "authentication": {
+          "type": "JWT",
+          "data": {
+            "sub": "my-server-workload",
+            "jwks_uri": "https://my-jwt-provider.example.com/.well-known/jwks.json",
+            "audience": "https://secretsmgr.cyberark.cloud"
+          }
+        }
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        // Auto-fetch the Secrets Manager token (which auto-fetches the platform token)
+        // when it is missing or stale, so this request can be run on its own.
+        const exp = bru.getVar("secrets_mgr_token_expiry");
+        if (!bru.getEnvVar("secrets_mgr_saas_token") || !exp || Date.now() > exp) {
+          await bru.runRequest("Secrets Manager API Collection/Secrets Manager Token");
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

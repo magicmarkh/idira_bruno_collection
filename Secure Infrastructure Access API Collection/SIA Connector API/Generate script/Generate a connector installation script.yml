@@ -1,0 +1,31 @@
+info:
+  name: "Generate a connector installation script"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{subdomain}}.dpa.cyberark.cloud/api/connectors/setup-script"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "connector_os": "linux",
+        "connector_pool_id": "",
+        "expiration_minutes": 15,
+        "proxy_host": "",
+        "proxy_port": 443,
+        "windows_installation_path": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

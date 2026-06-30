@@ -1,0 +1,7 @@
+info:
+  name: "UP REST API"
+  type: folder
+  seq: 12
+
+request:
+  auth: inherit

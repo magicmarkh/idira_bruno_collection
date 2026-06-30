@@ -1,0 +1,28 @@
+info:
+  name: "Confirm user consent"
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/OAuth2/Confirm/{app_id}"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "bounce"
+      value: ""
+      type: query
+    - name: "scopes"
+      value: ""
+      type: query
+    - name: "deniedScopes"
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,7 @@
+info:
+  name: "Tenant Config API"
+  type: folder
+  seq: 11
+
+request:
+  auth: inherit

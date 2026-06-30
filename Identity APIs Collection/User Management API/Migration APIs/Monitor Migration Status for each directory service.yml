@@ -1,0 +1,18 @@
+info:
+  name: "Monitor Migration Status for each directory service"
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "https://{{tenant_id}}.id.cyberark.cloud/UserMgmt/GetDirectoryServiceMigrationStatus"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

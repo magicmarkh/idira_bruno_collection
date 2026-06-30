@@ -1,0 +1,28 @@
+info:
+  name: "Fetch delegation details for workspace"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "https://{{subdomain}}.cem.cyberark.cloud/delegations/workspace/details"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "cloud_platform": "AWS",
+        "workspace_id": "string",
+        "workspace_type": "account"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,27 @@
+info:
+  name: "Partially Update SIA Feature Settings"
+  type: http
+  seq: 2
+
+http:
+  method: PATCH
+  url: "https://{{subdomain}}.dpa.cyberark.cloud/api/settings/{feature_name}"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "isMfaCachingEnabled": true,
+        "keyExpirationTimeSec": 3600
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

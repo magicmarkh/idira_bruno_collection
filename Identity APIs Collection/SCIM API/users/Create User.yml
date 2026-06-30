@@ -1,0 +1,57 @@
+info:
+  name: "Create User"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/scim/Users"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "name": {
+          "formatted": "string",
+          "familyName": "string",
+          "givenName": "string"
+        },
+        "displayName": "string",
+        "preferredLanguage": "string",
+        "active": false,
+        "userName": "string",
+        "emails": [
+          {
+            "type": "string",
+            "primary": "string",
+            "value": "string"
+          }
+        ],
+        "phoneNumbers": [
+          {
+            "type": "string",
+            "value": "string"
+          }
+        ],
+        "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+          "organization": "string",
+          "manager": {
+            "value": "string"
+          }
+        },
+        "urn:scim:schemas:extension:custom:2.0": {},
+        "schemas": [
+          "string"
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

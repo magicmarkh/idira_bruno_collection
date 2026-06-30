@@ -1,0 +1,7 @@
+info:
+  name: "U2F API"
+  type: folder
+  seq: 14
+
+request:
+  auth: inherit

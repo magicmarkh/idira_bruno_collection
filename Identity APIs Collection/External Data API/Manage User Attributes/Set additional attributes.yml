@@ -1,0 +1,30 @@
+info:
+  name: "Set additional attributes"
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/ExtData/SetColumns"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "Columns": {
+          "PhoneNumber": "919876543210"
+        },
+        "ID": "abc-e2e-123",
+        "Table": "Users"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

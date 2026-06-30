@@ -1,0 +1,36 @@
+info:
+  name: "Get user roles and administrative rights"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/UserMgmt/GetUsersRolesAndAdministrativeRights"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  params:
+    - name: "ID"
+      value: ""
+      type: query
+  body:
+    type: json
+    json: |-
+      {
+        "Args": {
+          "Limit": 0,
+          "PageNumber": 0,
+          "PageSize": 0,
+          "Caching": 0,
+          "SortBy": "string"
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,7 @@
+info:
+  name: "Manage User Attributes"
+  type: folder
+  seq: 4
+
+request:
+  auth: inherit

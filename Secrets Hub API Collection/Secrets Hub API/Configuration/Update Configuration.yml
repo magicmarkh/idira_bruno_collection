@@ -1,0 +1,47 @@
+info:
+  name: "Update Configuration"
+  type: http
+  seq: 2
+
+http:
+  method: PATCH
+  url: "https://{{subdomain}}.secretshub.cyberark.cloud/api/configuration"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "Example 1": {
+          "value": {
+            "syncSettings": {
+              "secretValidity": 400,
+              "gcp": {
+                "secretReplication": {
+                  "regions": [
+                    "us-central1",
+                    "europe-west1"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "Example 2": {
+          "value": {
+            "syncSettings": {
+              "secretValidity": 300
+            }
+          }
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

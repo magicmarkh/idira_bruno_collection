@@ -1,0 +1,18 @@
+info:
+  name: "List recommendations to reduce risks"
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "https://{{subdomain}}.compass.cyberark.cloud/api/recommendations"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,57 @@
+info:
+  name: "Shares secured items with users, groups or roles"
+  type: http
+  seq: 27
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/uprest/UpsertPermissionsForSecuredItem"
+  headers:
+    - name: "Content-Type"
+      value: "*/*"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "sItemkey": "4ca31d5c-7dd9-4401-90a5-2f894237c663",
+        "SharedPermissions": [
+          {
+            "DisplayName": "test share user",
+            "ObjectType": "User",
+            "DistinguishedName": "usersharetest@clouddev.test",
+            "DirectoryServiceUuid": "09B9A9B0-6CE8-465F-AB03-65766D33B05E",
+            "SystemName": "usersharetest@clouddev.test",
+            "ServiceInstance": "CDS",
+            "Locked": false,
+            "InternalName": "2ec05d32-583a-47b4-a104-efd910fed4ca",
+            "StatusEnum": "Active",
+            "ServiceInstanceLocalized": "CyberArk Cloud Directory",
+            "ServiceType": "CDS",
+            "EMail": "example@company.com",
+            "Status": "Active",
+            "Enabled": true,
+            "ExternalUuid": "2ec05d32-583a-47b4-a104-efd910fed4ca",
+            "Name": "usersharetest@clouddev.test",
+            "Guid": "2ec05d32-583a-47b4-a104-efd910fed4ca",
+            "Type": "User",
+            "Type-generated-field": "/vfslow/lib/uibuild/compiled/idaptive/production/resources/images/entities/user_icon_sml.png?_ver=1770618631",
+            "Permission": "ViewPassword",
+            "StartTime": "2026-03-04T00:00:00.000Z",
+            "EndTime": "2026-03-30T00:00:00.000Z",
+            "Principal": "2ec05d32-583a-47b4-a104-efd910fed4ca",
+            "PrincipalType": "User",
+            "ViewPassword": true,
+            "EditPassword": false,
+            "Owner": false
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,42 @@
+info:
+  name: "Edit MCP server"
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/api/targets/mcp-servers/{Id}"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Accept"
+      value: "string"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "description": "Updated description for custom Slack MCP integration",
+        "category": "COMMUNICATION_AND_TEAM_CHAT",
+        "owners": [
+          {
+            "id": "5d7b7ab4-4fa8-4d76-bac1-d0a0759c0d73",
+            "name": "john.doe@company.com",
+            "sourceDirectoryName": "Idira Cloud Directory",
+            "sourceDirectoryId": "09B9A9B0-6CE8-465F-AB03-65766D33B05E",
+            "type": "USER"
+          }
+        ],
+        "tags": {
+          "environment": "staging",
+          "team": "R&D"
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

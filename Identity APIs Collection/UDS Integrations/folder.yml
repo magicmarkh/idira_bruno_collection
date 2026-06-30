@@ -1,0 +1,7 @@
+info:
+  name: "UDS Integrations"
+  type: folder
+  seq: 24
+
+request:
+  auth: inherit

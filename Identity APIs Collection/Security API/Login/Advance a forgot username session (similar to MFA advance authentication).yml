@@ -1,0 +1,31 @@
+info:
+  name: "Advance a forgot username session (similar to MFA advance authentication)"
+  type: http
+  seq: 12
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/Security/AdvanceForgotUsername"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "TenantId": "ABC123",
+        "Action": "Answer",
+        "PersistentLogin": "false",
+        "SessionId": "-1",
+        "MechanismId": "Y23rY-mR61xmDG3bmplsCNtfSJ0ZydsgrdtwsdYULkFTiI1",
+        "Answer": "SamplePassword123"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

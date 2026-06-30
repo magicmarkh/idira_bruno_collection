@@ -1,0 +1,32 @@
+info:
+  name: "Invite Cloud Users"
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/UserMgmt/InviteUsers"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "SmsInvite": false,
+        "Entities": [
+          {}
+        ],
+        "Role": "string",
+        "GroupInvite": false,
+        "EmailInvite": false
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,87 @@
+info:
+  name: "Update Multiple SIA Feature Settings"
+  type: http
+  seq: 5
+
+http:
+  method: PATCH
+  url: "https://{{subdomain}}.dpa.cyberark.cloud/api/settings"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "RDPRecordingConfiguration": {
+          "enabled": true
+        },
+        "RDPTranscriptionConfiguration": {
+          "enabled": true
+        },
+        "SSHRecordingConfiguration": {
+          "enabled": true
+        },
+        "adbMfaCachingConfiguration": {
+          "isMfaCachingEnabled": true,
+          "keyExpirationTimeSec": 7200
+        },
+        "certificateValidationConfiguration": {
+          "enabled": true
+        },
+        "httpsRelayConfiguration": {
+          "isHttpsRelayEnabled": true,
+          "relayHost": "example-https-relay.cyberark.cloud",
+          "sshRelayPort": "2222"
+        },
+        "k8sMfaCachingConfiguration": {
+          "keyExpirationTimeSec": 7200
+        },
+        "logonSequenceConfiguration": {
+          "logon_sequence": "\\[.*\\@.*~]\\$>exec su - {Username}\nPassword:>{Password}"
+        },
+        "mfaCachingConfiguration": {
+          "isMfaCachingEnabled": true,
+          "keyExpirationTimeSec": 3600
+        },
+        "rdpFileTransferConfiguration": {
+          "enabled": true
+        },
+        "rdpKerberosAuthModeConfiguration": {
+          "authMode": "DO_NOT_USE"
+        },
+        "rdpKeyboardLayoutConfiguration": {
+          "layout": "en-us-qwerty"
+        },
+        "rdpMfaCachingConfiguration": {
+          "isMfaCachingEnabled": true,
+          "keyExpirationTimeSec": 60
+        },
+        "rdpTokenMfaCachingConfiguration": {
+          "isMfaCachingEnabled": true,
+          "keyExpirationTimeSec": 7200
+        },
+        "selfHostedPAMConfiguration": {
+          "connectorPoolId": "connectorPoolId",
+          "pvwaBaseUrl": "https://example-customer-pvwa.cyberark.cloud/example-app",
+          "serviceUserSecretId": "serviceUserSecretId",
+          "tenantType": "PCLOUD"
+        },
+        "sshCommandAuditConfiguration": {
+          "isCommandParsingForAuditEnabled": true,
+          "shellPromptForAudit": "(.*)[>#\\$]$"
+        },
+        "sshMfaCachingConfiguration": {
+          "isMfaCachingEnabled": true,
+          "keyExpirationTimeSec": 3600
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

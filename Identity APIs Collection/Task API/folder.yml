@@ -1,0 +1,7 @@
+info:
+  name: "Task API"
+  type: folder
+  seq: 21
+
+request:
+  auth: inherit

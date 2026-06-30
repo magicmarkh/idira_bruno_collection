@@ -1,0 +1,40 @@
+info:
+  name: Sign Certificate
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "https://{{subdomain}}.secretsmgr.cyberark.cloud/api/issuers/{{issuer_name}}/sign"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Accept
+      value: application/x.secretsmgr.v2beta+json
+    - name: Authorization
+      value: Token token="{{secrets_mgr_saas_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "csr": "-----BEGIN CERTIFICATE REQUEST-----\nMIIByjCCATMCAQAwgYkx...replace-with-your-base64-csr...\n-----END CERTIFICATE REQUEST-----",
+        "ttl": "P30D"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        // Auto-fetch the Secrets Manager token (which auto-fetches the platform token)
+        // when it is missing or stale, so this request can be run on its own.
+        const exp = bru.getVar("secrets_mgr_token_expiry");
+        if (!bru.getEnvVar("secrets_mgr_saas_token") || !exp || Date.now() > exp) {
+          await bru.runRequest("Secrets Manager API Collection/Secrets Manager Token");
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,30 @@
+info:
+  name: "Migrate directory service entities (Users, Groups)"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/UserMgmt/MigrateDirectoryServiceEntities"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "sourceDsTypes": [
+          "string"
+        ],
+        "targetDsType": "string",
+        "migrateGroupTable": false
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,31 @@
+info:
+  name: "Add strong account"
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "https://{{subdomain}}.dpa.cyberark.cloud/api/database-strong-accounts"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "storeType": "pam",
+        "name": "MyPAMAccount",
+        "accountProperties": {
+          "safe": "MySafe",
+          "accountName": "admin@example.com"
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

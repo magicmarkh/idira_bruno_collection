@@ -1,0 +1,29 @@
+info:
+  name: "Add and update secured item tags for the current user"
+  type: http
+  seq: 21
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/uprest/upserttagsforsecureditem"
+  headers:
+    - name: "Content-Type"
+      value: "application/json"
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  body:
+    type: json
+    json: |-
+      {
+        "tagnames": [
+          "string"
+        ],
+        "itemkey": "string"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

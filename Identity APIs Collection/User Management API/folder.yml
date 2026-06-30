@@ -1,0 +1,7 @@
+info:
+  name: "User Management API"
+  type: folder
+  seq: 6
+
+request:
+  auth: inherit

@@ -1,0 +1,18 @@
+info:
+  name: "Configure on-demand approval channel settings"
+  type: http
+  seq: 2
+
+http:
+  method: PATCH
+  url: "https://{{subdomain}}.sca.cyberark.cloud/api/on-demand/config"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

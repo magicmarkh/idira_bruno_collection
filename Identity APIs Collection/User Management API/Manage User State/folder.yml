@@ -1,0 +1,7 @@
+info:
+  name: "Manage User State"
+  type: folder
+  seq: 4
+
+request:
+  auth: inherit

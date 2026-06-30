@@ -1,0 +1,18 @@
+info:
+  name: "UserInfo"
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "https://{{tenant_id}}.id.cyberark.cloud/api/OAuth2/UserInfo/{app_id}"
+  headers:
+    - name: "Authorization"
+      value: "Bearer {{access_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
