@@ -25,7 +25,7 @@ variables:
   - name: authenticator_name
     value: my-jwt-authn
   - name: trust_domain_name
-    value: prod.example.com
+    value: swa-demo-domain
   - name: server_group_name
     value: production-servers
   - name: node_group_name

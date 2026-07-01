@@ -23,6 +23,25 @@ runtime:
         if (!bru.getEnvVar("secrets_mgr_saas_token") || !exp || Date.now() > exp) {
           await bru.runRequest("Secrets Manager API Collection/Secrets Manager Token");
         }
+    - type: after-response
+      code: |-
+        // Reactive re-auth: if the server rejected our token (401 unauthorized /
+        // invalid token), force a fresh Secrets Manager token and retry this
+        // request once, then surface the retried result. The guard var prevents
+        // the nested retry from looping if it also fails.
+        if (res.getStatus() === 401 && !bru.getVar("__sm_reauth_retry")) {
+          bru.setVar("__sm_reauth_retry", true);
+          bru.setVar("secrets_mgr_token_expiry", 0);   // invalidate cached Conjur token
+          bru.setVar("access_token_expiry", 0);        // also rebuild the platform token
+          bru.setEnvVar("secrets_mgr_saas_token", "");  // drop the rejected token
+          await bru.runRequest("Secrets Manager API Collection/Secrets Manager Token");
+          const retry = await bru.runRequest("Secrets Manager API Collection/Secure Workload Access (SWA)/Server Groups/Delete SWA Server Group");
+          bru.deleteVar("__sm_reauth_retry");
+          if (retry && retry.data !== undefined) {
+            res.setBody(retry.data);
+            console.log("Re-authenticated after 401; retry returned status " + retry.status);
+          }
+        }
 
 settings:
   encodeUrl: true
