@@ -15,17 +15,30 @@ http:
       value: Token token="{{secrets_mgr_saas_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "type": "jwt",
-        "name": "my-jwt-authn",
+        "subtype": "gitlab",
+        "name": "my_jwt_authn1",
         "enabled": true,
+        "owner": {
+          "kind": "policy",
+          "id": "conjur/authn-jwt/my_jwt_authn1"
+        },
         "data": {
-          "jwks_uri": "https://my-jwt-provider.example.com/.well-known/jwks.json",
-          "audience": "https://secretsmgr.cyberark.cloud",
+          "jwks_uri": "https://gitlab.com/oauth/discovery/keys",
+          "audience": "conjur",
           "identity": {
-            "token_app_property": "sub"
+            "enforced_claims": [
+              "ref"
+            ],
+            "claim_aliases": {
+              "project_path": "dev-repo"
+            }
           }
+        },
+        "annotations": {
+          "team": "dev-us"
         }
       }
   auth: inherit

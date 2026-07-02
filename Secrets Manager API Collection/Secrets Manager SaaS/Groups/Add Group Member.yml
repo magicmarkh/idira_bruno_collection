@@ -15,7 +15,7 @@ http:
       value: Token token="{{secrets_mgr_saas_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "id": "data/vault/dev-us/delegation/consumers",
         "kind": "group"

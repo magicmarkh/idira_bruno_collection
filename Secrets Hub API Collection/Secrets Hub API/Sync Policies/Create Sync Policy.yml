@@ -13,7 +13,7 @@ http:
       value: "Bearer {{access_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "name": "[\"Dev Team1 Policy\"]",
         "description": "[\"This policy is syncing from PAM Self Hosted to us-east-1\"]",

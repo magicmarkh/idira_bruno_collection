@@ -17,7 +17,7 @@ http:
       type: query
   body:
     type: json
-    json: |-
+    data: |-
       {
         "ReturnID": "ABC0123bulkImportUsersTemplatecsv132886499808062649.csv",
         "AdminEmail": "admin@example.com",

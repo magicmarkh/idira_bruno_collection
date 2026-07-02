@@ -13,7 +13,7 @@ http:
       value: "Bearer {{access_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "Action": "Answer",
         "Answer": "password1234",

@@ -13,23 +13,21 @@ http:
       value: "Bearer {{access_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "filters": {
           "cloud_platforms": [
             "AWS"
           ],
-          "workspace_names": [
-            "string"
-          ],
           "workspace_types": [
-            "account"
+            "account",
+            "root"
           ],
           "owners": [
-            "string"
+            "John.D"
           ]
         },
-        "searchString": "string",
+        "searchString": "John.D",
         "offset": 0,
         "limit": 50
       }

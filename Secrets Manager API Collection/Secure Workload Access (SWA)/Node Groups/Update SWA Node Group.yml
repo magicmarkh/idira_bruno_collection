@@ -15,9 +15,16 @@ http:
       value: Token token="{{secrets_mgr_saas_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
-        "description": "Updated application server nodes"
+        "description": "Updated application server nodes",
+        "workload_configuration": {
+          "spiffe_id_template": "spiffe://{{ .trustdomain }}/{{ .nodegroup }}/workload/{{ .unix.user }}",
+          "workload_registration_policies": [
+            "unix.uid > 1000",
+            "unix.group == \"servers\""
+          ]
+        }
       }
   auth: inherit
 

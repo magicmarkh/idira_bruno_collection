@@ -13,7 +13,7 @@ http:
       value: "Bearer {{access_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "CmaRedirectedUserUuid": "def-s2s-654",
         "ID": "abc-e2e-123",

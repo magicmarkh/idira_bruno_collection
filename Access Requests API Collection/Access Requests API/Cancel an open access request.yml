@@ -13,7 +13,10 @@ http:
       value: Bearer {{access_token}}
   body:
     type: json
-    data: ""
+    data: |-
+      {
+        "cancelReason": "No longer needed"
+      }
   auth: inherit
 
 settings:

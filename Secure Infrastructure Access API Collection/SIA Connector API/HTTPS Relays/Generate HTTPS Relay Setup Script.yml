@@ -13,7 +13,7 @@ http:
       value: "Bearer {{access_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "https_relay_os": {},
         "expiration_minutes": 15,

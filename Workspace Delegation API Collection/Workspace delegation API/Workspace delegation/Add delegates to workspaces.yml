@@ -13,29 +13,30 @@ http:
       value: "Bearer {{access_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "workspaces": [
           {
-            "organization": "string",
+            "organization": "123456789012",
             "workspace_type": "account",
-            "workspace_id": "string",
-            "workspace_name": "string"
+            "workspace_id": "123456789012",
+            "workspace_name": "Dev account"
           }
         ],
         "entities": [
           {
             "entity_type": "User",
-            "entity_id": "string",
-            "entity_name": "string",
-            "directory_id": "string",
-            "directory_name": "string",
-            "entity_email": "string",
-            "service_type": "string",
-            "user_principal": "string",
-            "entity_internal_id": "string",
+            "entity_id": "9f3c2b6e-7a4d-4c91-b8e2-5d6a1f0c3e87",
+            "entity_name": "John.D",
+            "directory_id": "3b7f9a12-6e4c-4d8b-9f21-a5c7e0d4b693",
+            "directory_name": "Test Cloud Directory",
+            "entity_email": "John.D@domain.com",
+            "service_type": "CDS",
+            "user_principal": "John.D@domain.cloud.8627",
+            "entity_internal_id": "9f3c2b6e-7a4d-4c91-b8e2-5d6a1f0c3e87",
             "tags": [
-              "workspace_admin"
+              "workspace_admin",
+              "business_owner"
             ]
           }
         ]

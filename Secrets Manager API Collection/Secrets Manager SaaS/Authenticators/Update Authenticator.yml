@@ -15,9 +15,9 @@ http:
       value: Token token="{{secrets_mgr_saas_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
-        "enabled": false
+        "enabled": true
       }
   auth: inherit
 

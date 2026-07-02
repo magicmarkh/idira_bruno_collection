@@ -13,7 +13,23 @@ http:
       value: Bearer {{access_token}}
   body:
     type: json
-    data: ""
+    data: |-
+      {
+        "targetCategory": "CLOUD_CONSOLE",
+        "requestType": "ON_DEMAND",
+        "requestDetails": {
+          "locationType": "Azure",
+          "roleId": "/providers/Microsoft.Authorization/roleDefinitions/3ae3fb29-0000-4ccd-bf80-542e7b26e081",
+          "workspaceId": "subscriptions/15380d28-0024-4c6c-8a19-fb1dcf4d9a0d",
+          "orgId": "30ddc194-66d2-4bc9-adc2-154977bb0419",
+          "reason": "I need access to change the subscription settings.",
+          "priority": "Low",
+          "requestDate": "2025-08-30",
+          "timezone": "Asia/Jerusalem",
+          "timeFrom": "01:00",
+          "timeTo": "17:00"
+        }
+      }
   auth: inherit
 
 settings:

@@ -13,12 +13,11 @@ http:
       value: Token token="{{secrets_mgr_saas_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
-        "max_ttl": 3000,
         "data": {
-          "access_key_id": "AKIAIOSFODNN7EXAMPLE",
-          "secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+          "access_key_id": "AKJHSBG75FH4GG62TTH",
+          "secret_access_key": "*****"
         }
       }
   auth: inherit

@@ -20,7 +20,7 @@ http:
       type: query
   body:
     type: json
-    json: |-
+    data: |-
       {}
   auth: inherit
 

@@ -13,7 +13,7 @@ http:
       value: "Bearer {{access_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "grant_type": "string",
         "redirect_uri": "string",

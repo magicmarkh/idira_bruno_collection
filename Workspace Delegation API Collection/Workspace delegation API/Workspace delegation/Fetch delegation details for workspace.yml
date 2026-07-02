@@ -13,10 +13,10 @@ http:
       value: "Bearer {{access_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "cloud_platform": "AWS",
-        "workspace_id": "string",
+        "workspace_id": "123456789012",
         "workspace_type": "account"
       }
   auth: inherit

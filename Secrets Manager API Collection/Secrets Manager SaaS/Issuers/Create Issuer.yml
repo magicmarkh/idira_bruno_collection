@@ -13,11 +13,11 @@ http:
       value: Token token="{{secrets_mgr_saas_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
-        "id": "issuer-id-1",
-        "type": "AWS",
-        "max_ttl": 3000,
+        "id": "aws-issuer-1",
+        "max_ttl": 900,
+        "type": "aws",
         "data": {
           "access_key_id": "AKIAIOSFODNN7EXAMPLE",
           "secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"

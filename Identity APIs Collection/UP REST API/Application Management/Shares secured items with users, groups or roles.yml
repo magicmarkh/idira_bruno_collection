@@ -13,7 +13,7 @@ http:
       value: "Bearer {{access_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "sItemkey": "4ca31d5c-7dd9-4401-90a5-2f894237c663",
         "SharedPermissions": [

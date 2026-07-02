@@ -13,7 +13,7 @@ http:
       value: "Bearer {{access_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "OrgId": "f584df36-82e1-4c7a-bc8f-b5217bf2557e",
         "Description": "Acme Org",

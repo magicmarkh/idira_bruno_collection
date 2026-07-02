@@ -15,15 +15,16 @@ http:
       value: Token token="{{secrets_mgr_saas_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "name": "my-production-server",
         "authentication": {
           "type": "JWT",
           "data": {
-            "sub": "my-server-workload",
-            "jwks_uri": "https://my-jwt-provider.example.com/.well-known/jwks.json",
-            "audience": "https://secretsmgr.cyberark.cloud"
+            "audience": "conjur-cloud",
+            "jwks_uri": "https://k8s-oidc.example.com/.well-known/jwks",
+            "issuer": "https://k8s-oidc.example.com",
+            "sub": "K8S service account name"
           }
         }
       }

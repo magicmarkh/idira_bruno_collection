@@ -15,20 +15,36 @@ http:
       value: Token token="{{secrets_mgr_saas_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "subject": {
           "common_name": "rest.example.com",
-          "organization": "Palo Alto Networks",
+          "organization": "Idira",
+          "org_units": [
+            "Platform Engineering"
+          ],
+          "locality": "Salt Lake City",
+          "state": "Utah",
           "country": "US"
         },
-        "key_type": "RSA_2048",
+        "key_type": "EC_P256",
         "alt_names": {
           "dns_names": [
             "rest.example.com"
+          ],
+          "ip_addresses": [
+            "10.20.30.40"
+          ],
+          "email_addresses": [
+            "john.doe@example.com"
+          ],
+          "uris": [
+            "spiffe://rest.example.com"
           ]
         },
-        "ttl": "P30D"
+        "ttl": "P30D",
+        "zone": "myapp\\Mytemplate",
+        "ignore_storage": false
       }
   auth: inherit
 

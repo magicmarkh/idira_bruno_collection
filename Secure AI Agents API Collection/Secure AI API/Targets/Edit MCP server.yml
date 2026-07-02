@@ -15,7 +15,7 @@ http:
       value: "Bearer {{access_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "description": "Updated description for custom Slack MCP integration",
         "category": "COMMUNICATION_AND_TEAM_CHAT",

@@ -13,92 +13,59 @@ http:
       value: "Bearer {{access_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "metadata": {
-          "policyId": "00000000-0000-0000-0000-000000000000",
-          "name": "Access Policy for Cosmos DB",
-          "description": "string",
-          "status": {
-            "status": "Active",
-            "statusCode": "string",
-            "statusDescription": "string",
-            "link": "string"
-          },
-          "policyTags": [
-            "string"
-          ],
+          "name": "Example - Create AWS IAM policy",
+          "description": "Example policy",
           "timeFrame": {
             "fromTime": "2023-07-05T12:34:56",
             "toTime": "2023-07-06T12:34:56"
           },
-          "timeZone": "string",
-          "createdBy": {
-            "user": "string",
-            "time": "2024-01-01T00:00:00Z"
-          },
-          "updatedBy": {
-            "user": "string",
-            "time": "2024-01-01T00:00:00Z"
-          },
           "policyEntitlement": {
-            "targetCategory": "VM, DB, Cloud Console",
-            "locationType": "AWS, GCP, Azure, FQDN/IP",
+            "targetCategory": "Cloud console",
+            "locationType": "AWS",
             "policyType": "Recurring"
-          }
+          },
+          "policyTags": [
+            "testiam"
+          ],
+          "timeZone": "Asia/Calcutta"
+        },
+        "conditions": {
+          "accessWindow": {
+            "daysOfTheWeek": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "fromHour": "08:00:00",
+            "toHour": "09:00:00"
+          },
+          "maxSessionDuration": 1
+        },
+        "targets": {
+          "targets": [
+            {
+              "roleId": "arn:aws:iam::123456789123:role/examplerole",
+              "workspaceId": "123456789123"
+            }
+          ]
         },
         "principals": [
           {
-            "id": "string",
-            "name": "string",
-            "sourceDirectoryName": "string",
-            "sourceDirectoryId": "string",
+            "id": "c2c7bcc6-9560-44e0-8dff-5be221cd37ee",
+            "name": "John@cyberark.cloud.28905",
+            "sourceDirectoryName": "CyberArk Cloud Directory",
+            "sourceDirectoryId": "95B8A9B0-6DE8-465F-AB03-65766D33B05U",
             "type": "USER"
           }
         ],
-        "delegationClassification": "Restricted",
-        "conditions": {
-          "idleTime": 10
-        },
-        "targets": {
-          "AWS": {
-            "regions": [
-              "string"
-            ],
-            "tags": [
-              {
-                "key": "string",
-                "value": [
-                  "string"
-                ]
-              }
-            ],
-            "vpcIds_copy": [
-              "string"
-            ],
-            "vpcIds": [
-              "string"
-            ],
-            "accountIds": [
-              "string"
-            ]
-          }
-        },
-        "behavior": {
-          "connectAs": {
-            "ssh": {
-              "username": "string"
-            },
-            "rdp": {
-              "localEphemeralUser": {
-                "assignGroups": [
-                  "string"
-                ],
-                "enableEphemeralUserReconnect": false
-              }
-            }
-          }
-        }
+        "delegationClassification": "Unrestricted"
       }
   auth: inherit
 

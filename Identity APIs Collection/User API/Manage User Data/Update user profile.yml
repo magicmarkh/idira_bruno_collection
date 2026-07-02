@@ -13,7 +13,7 @@ http:
       value: "Bearer {{access_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "HomeNumber": "917878787878",
         "DisplayName": "John Smith",

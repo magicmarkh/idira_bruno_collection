@@ -17,7 +17,7 @@ http:
       type: query
   body:
     type: json
-    json: |-
+    data: |-
       {
         "File_Name": {
           "InEverybodyRole": false,

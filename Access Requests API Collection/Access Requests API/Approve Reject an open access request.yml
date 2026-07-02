@@ -13,7 +13,11 @@ http:
       value: Bearer {{access_token}}
   body:
     type: json
-    data: ""
+    data: |-
+      {
+        "result": "APPROVED",
+        "finalizationReason": "All requirements met"
+      }
   auth: inherit
 
 settings:

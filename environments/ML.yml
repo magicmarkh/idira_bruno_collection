@@ -25,12 +25,12 @@ variables:
   - name: authenticator_name
     value: my-jwt-authn
   - name: trust_domain_name
-    value: swa-demo-domain
+    value: kind.local
   - name: server_group_name
-    value: production-servers
+    value: kind-server-group
   - name: node_group_name
     value: app-nodes
   - name: server_name
-    value: my-production-server
+    value: kind-swa-server-01
   - secret: true
     name: secrets_mgr_saas_token

@@ -15,7 +15,7 @@ http:
       value: Token token="{{secrets_mgr_saas_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "name": "production-servers",
         "description": "Production server group for application services",

@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "https://{{subdomain}}.secretsmgr.cyberark.cloud/api/swa/trust-domains"
+  url: https://{{subdomain}}.secretsmgr.cyberark.cloud/api/swa/trust-domains
   headers:
     - name: Content-Type
       value: application/json
@@ -15,7 +15,7 @@ http:
       value: Token token="{{secrets_mgr_saas_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "name": "prod.example.com",
         "jwt": {

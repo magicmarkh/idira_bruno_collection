@@ -15,10 +15,10 @@ http:
       value: Token token="{{secrets_mgr_saas_token}}"
   body:
     type: json
-    json: |-
+    data: |-
       {
         "csr": "-----BEGIN CERTIFICATE REQUEST-----\nMIIByjCCATMCAQAwgYkx...replace-with-your-base64-csr...\n-----END CERTIFICATE REQUEST-----",
-        "ttl": "P30D"
+        "zone": "myapp\\Mytemplate"
       }
   auth: inherit
 
